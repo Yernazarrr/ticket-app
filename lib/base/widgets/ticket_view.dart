@@ -2,7 +2,6 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_theme.dart';
 import 'app_column_text_layout.dart';
 import 'app_layout_builder_widget.dart';
 import 'big_circle.dart';
@@ -52,18 +51,14 @@ class TicketView extends StatelessWidget {
                     children: [
                       TicketTextWidget(
                         text: from['code'] as String,
-                        textStyle: isColor == null
-                            ? AppTheme.headLineStyle3.copyWith(
-                                color: Colors.white,
-                              )
-                            : AppTheme.headLineStyle3,
+                        isColor: isColor,
                       ),
                       Expanded(child: Container()),
-                      const BigDot(isColor: true),
-                      const Expanded(
+                      BigDot(isColor: isColor),
+                      Expanded(
                         child: Stack(
                           children: [
-                            SizedBox(
+                            const SizedBox(
                               height: 24,
                               child: AppLayoutBuilderWidget(
                                 randomDivider: 6,
@@ -72,19 +67,19 @@ class TicketView extends StatelessWidget {
                             Center(
                               child: Icon(
                                 FluentIcons.airplane_16_filled,
-                                color: Colors.white,
+                                color: isColor == null
+                                    ? AppColors.planeColor
+                                    : AppColors.planeSecondColor,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const BigDot(isColor: true),
+                      BigDot(isColor: isColor),
                       Expanded(child: Container()),
                       TicketTextWidget(
                         text: to['code'] as String,
-                        textStyle: AppTheme.headLineStyle3.copyWith(
-                          color: Colors.white,
-                        ),
+                        isColor: isColor,
                       ),
                     ],
                   ),
@@ -95,17 +90,13 @@ class TicketView extends StatelessWidget {
                         width: 100,
                         child: TicketTextWidget(
                           text: from['name'] as String,
-                          textStyle: AppTheme.headLineStyle4.copyWith(
-                            color: Colors.white,
-                          ),
+                          isColor: isColor,
                         ),
                       ),
                       Expanded(child: Container()),
                       TicketTextWidget(
                         text: ticket['flying_time'] as String,
-                        textStyle: AppTheme.headLineStyle4.copyWith(
-                          color: Colors.white,
-                        ),
+                        isColor: isColor,
                       ),
                       Expanded(child: Container()),
                       SizedBox(
@@ -113,9 +104,7 @@ class TicketView extends StatelessWidget {
                         child: TicketTextWidget(
                           text: to['name'] as String,
                           textAlign: .end,
-                          textStyle: AppTheme.headLineStyle4.copyWith(
-                            color: Colors.white,
-                          ),
+                          isColor: isColor,
                         ),
                       ),
                     ],
@@ -124,29 +113,40 @@ class TicketView extends StatelessWidget {
               ),
             ),
             Container(
-              decoration: const BoxDecoration(
-                color: AppColors.ticketOrangeColor,
+              decoration: BoxDecoration(
+                color: isColor == null
+                    ? AppColors.ticketOrangeColor
+                    : AppColors.ticketWhiteColor,
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  BigCircle(isRight: false),
+                  BigCircle(
+                    isRight: false,
+                    isColor: isColor,
+                  ),
                   Expanded(
                     child: AppLayoutBuilderWidget(
                       randomDivider: 20,
                       width: 6,
+                      isColor: isColor,
                     ),
                   ),
-                  BigCircle(isRight: true),
+                  BigCircle(
+                    isRight: true,
+                    isColor: isColor,
+                  ),
                 ],
               ),
             ),
             Container(
               padding: const .all(16),
-              decoration: const BoxDecoration(
-                color: AppColors.ticketOrangeColor,
+              decoration: BoxDecoration(
+                color: isColor == null
+                    ? AppColors.ticketOrangeColor
+                    : AppColors.ticketWhiteColor,
                 borderRadius: .only(
-                  bottomLeft: .circular(21),
-                  bottomRight: .circular(21),
+                  bottomLeft: .circular(isColor == null ? 21 : 0),
+                  bottomRight: .circular(isColor == null ? 21 : 0),
                 ),
               ),
               child: Column(
@@ -158,16 +158,19 @@ class TicketView extends StatelessWidget {
                         topText: ticket['date'] as String,
                         bottomText: 'Date',
                         crossAxisAlignment: .start,
+                        isColor: isColor,
                       ),
                       AppColumnTextLayout(
                         topText: ticket['departure_time'] as String,
                         bottomText: 'Departure time',
                         crossAxisAlignment: .center,
+                        isColor: isColor,
                       ),
                       AppColumnTextLayout(
                         topText: ticket['number'].toString(),
                         bottomText: 'Number',
                         crossAxisAlignment: .end,
+                        isColor: isColor,
                       ),
                     ],
                   ),

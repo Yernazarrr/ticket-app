@@ -4,8 +4,9 @@ import '../../core/theme/app_colors.dart';
 
 class BigCircle extends StatelessWidget {
   final bool isRight;
+  final bool? isColor;
 
-  const BigCircle({super.key, required this.isRight});
+  const BigCircle({super.key, required this.isRight, this.isColor});
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +15,9 @@ class BigCircle extends StatelessWidget {
       width: 10,
       child: DecoratedBox(
         decoration: BoxDecoration(
+          color: isColor == null
+              ? AppColors.dotWhiteColor
+              : Colors.grey.shade200,
           borderRadius: isRight == true
               ? const .only(
                   topLeft: .circular(10),
@@ -23,7 +27,6 @@ class BigCircle extends StatelessWidget {
                   topRight: .circular(10),
                   bottomRight: .circular(10),
                 ),
-          color: AppColors.scaffoldBackgroundColor,
         ),
       ),
     );

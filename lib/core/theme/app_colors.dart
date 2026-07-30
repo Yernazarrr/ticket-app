@@ -16,4 +16,5 @@ abstract final class AppColors {
   static const Color ticketWhiteColor = Colors.white;
   static const Color dotBlueColor = Color(0xFF8ACCF7);
   static const Color dotWhiteColor = Colors.white;
+  static const Color planeSecondColor = Color(0xFFBACCF7);
 }
